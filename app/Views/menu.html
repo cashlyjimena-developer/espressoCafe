@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Espresso - Menú</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  body { background: #111; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+  .navbar { background-color: #000; padding: 15px 40px; }
+  .navbar-brand { color: #6fdd3b !important; font-weight: bold; font-size: 1.5rem; }
+  .navbar-nav .nav-link { color: #ddd !important; margin: 0 10px; }
+  .navbar-nav .nav-link:hover { color: #6fdd3b !important; }
+
+  .section-title { text-align: center; margin: 40px 0 20px; font-weight: bold; font-size: 2rem; }
+
+  .card { background: #1a1a1a; border: none; border-radius: 10px; overflow: hidden; transition: transform 0.3s; }
+  .card:hover { transform: translateY(-5px); }
+  .card img { height: 200px; object-fit: cover; }
+  .card-body { color: #fff; }
+  .price { color: #6fdd3b; font-weight: bold; font-size: 1.1rem; }
+  .btn-cart { background: #6fdd3b; color: #111; border: none; border-radius: 8px; font-weight: bold; padding: 8px 15px; margin-top: 5px; transition: background 0.3s; }
+  .btn-cart:hover { background: #57b62e; }
+
+  /* ICONOS FLOTANTES IZQUIERDA */
+  .floating-icons {
+    position: fixed; left: 20px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 15px;
+  }
+  .floating-icons a {
+    background: #1a1a1a; color: #6fdd3b; padding: 12px; border-radius: 50%;
+    text-align: center; box-shadow: 0px 4px 10px rgba(0,0,0,0.5); transition: background 0.3s; position: relative;
+  }
+  .floating-icons a:hover { background: #6fdd3b; color: #111; }
+  .cart-count, .heart-count, .user-count { position: absolute; top: -5px; right: -5px; background: #ff0000; color: #fff; font-size: 0.8rem; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+  .modal-content { background: #1a1a1a; color: #fff; border-radius: 10px; }
+  .modal-header, .modal-footer { border-color: #6fdd3b !important; }
+
+  footer { background: #000; text-align: center; padding: 25px; margin-top: 50px; color: #aaa; }
+  footer a { color: #6fdd3b; margin: 0 10px; font-size: 1.2rem; }
+  footer a:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="#">☕ CAFÉ ESPRESSO</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Menú</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Especialidades</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Bocadillos</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Postres</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Reseñas</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<h2 class="section-title">Postres populares</h2>
+
+<div class="container">
+  <div class="row g-4" id="productos-container"></div>
+</div>
+
+<!-- ICONOS FLOTANTES IZQUIERDA -->
+<div class="floating-icons">
+  <a href="#"><i class="bi bi-person"></i>
+    <span class="user-count" id="user-count">1</span>
+  </a>
+  <a href="#" data-bs-toggle="modal" data-bs-target="#carritoModal">
+    <i class="bi bi-cart"></i>
+    <span class="cart-count" id="cart-count">0</span>
+  </a>
+  <a href="#"><i class="bi bi-heart"></i>
+    <span class="heart-count" id="heart-total">0</span>
+  </a>
+</div>
+
+<!-- MODAL CARRITO -->
+<div class="modal fade" id="carritoModal" tabindex="-1" aria-labelledby="carritoModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="carritoModalLabel">Mi Carrito</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="carrito-items"></div>
+      <div class="modal-footer d-flex justify-content-between">
+        <h5>Total: Q<span id="cart-total">0</span></h5>
+        <div>
+          <button class="btn btn-cart" data-bs-dismiss="modal">Cerrar</button>
+          <button class="btn btn-success" data-bs-target="#pagoModal" data-bs-toggle="modal">Pagar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PAGO -->
+<div class="modal fade" id="pagoModal" tabindex="-1" aria-labelledby="pagoModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="pagoModalLabel">Método de Pago</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-pago">
+          <div class="mb-3">
+            <label class="form-label">Selecciona una opción:</label>
+            <select class="form-select" id="metodo-pago" required>
+              <option value="">-- Selecciona --</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Tarjeta">Tarjeta de Crédito/Débito</option>
+              <option value="PayPal">PayPal</option>
+            </select>
+          </div>
+          <div id="pago-detalle"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" onclick="confirmarPago()">Confirmar Pago</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+<p>© 2025 CAFÉ ESPRESSO | Endulzamos tus momentos más especiales</p>
+<div>
+  <a href="https://www.instagram.com/"><i class="bi bi-instagram"></i></a>
+  <a href="https://www.facebook.com/"><i class="bi bi-facebook"></i></a>
+  <a href="https://x.com/"><i class="bi bi-twitter"></i></a>
+  <a href="https://www.whatsapp.com/"><i class="bi bi-whatsapp"></i></a>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const productos = [ 
+  {nombre:"Croissant de mantequilla", precio:15, img:"file:///C:/Users/Dell/Downloads/Llenado%20de%20documento_files/f5b24949dd41c79c52b16cdf87be674a.jpg", desc:"Hojaldre recién horneado, crujiente por fuera y suave por dentro."},
+  {nombre:"Muffin de arándano", precio:18, img:"file:///C:/Users/Dell/Downloads/Llenado%20de%20documento_files/617d892b0f938fc91ef8fcbd48927d90.jpg", desc:"Esponjoso, casero, con arándanos y un toque dulce perfecto."},
+  {nombre:"Sándwich mixto (jamón y queso)", precio:28, img:"file:///C:/Users/Dell/Downloads/Llenado%20de%20documento_files/8f5dde2ec244614760a9690367fcdbec.jpg", desc:"Clásico sándwich caliente con jamón y queso fundido en pan croissant."},
+  {nombre:"Bagel con queso crema", precio:25, img:"file:///C:/Users/Dell/Downloads/Llenado%20de%20documento_files/2aeb4b1417c05a28bf30e702b47803bc.jpg", desc:"Bagel recién horneado relleno con queso crema suave y esponjoso."},
+  {nombre:"Cheesecake del día", precio:32, img:"file:///C:/Users/Dell/Downloads/Llenado%20de%20documento_files/d88124895ad7e4edb70548fc7ebddd2f.jpg", desc:"Base de galleta y topping fresco de temporada."},
+  {nombre:"Frappé de café", precio:30, img:"file:///C:/Users/Dell/Downloads/Llenado%20de%20documento_files/5805b36a79a9dcb6a4992485ffb43330.jpg", desc:"Bebida helada con café, crema batida y un toque dulce."}
+];
+
+const carrito = [];
+const likes = Array(productos.length).fill(0);
+const resenas = Array(productos.length).fill().map(()=>[]);
+let totalLikes = 0;
+let usersOnline = 1;
+
+const productosContainer = document.getElementById("productos-container");
+const cartCount = document.getElementById("cart-count");
+const carritoItems = document.getElementById("carrito-items");
+const cartTotal = document.getElementById("cart-total");
+const heartTotal = document.getElementById("heart-total");
+const userCount = document.getElementById("user-count");
+
+userCount.textContent = usersOnline;
+
+productos.forEach((p,index)=>{
+  const col = document.createElement("div");
+  col.className = "col-md-4";
+  col.innerHTML = `
+    <div class="card">
+      <img src="${p.img}" alt="${p.nombre}">
+      <div class="card-body">
+        <h5>${p.nombre}</h5>
+        <p>${p.desc}</p>
+        <p class="price">Q${p.precio}</p>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <button class="btn-cart" onclick="agregarAlCarrito(${index})">AL CARRITO</button>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <i class="bi bi-heart" style="font-size:1.3rem;cursor:pointer;" id="like-${index}" onclick="toggleLike(${index})"></i>
+            <span id="like-count-${index}" style="color:#ff4d6d; font-weight:bold;">0</span>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline-light mb-2" onclick="abrirResena(${index})">Escribir reseña</button>
+        <div id="resenas-${index}"></div>
+      </div>
+    </div>
+  `;
+  productosContainer.appendChild(col);
+});
+
+// ✅ Ahora permite personalizar pedidos
+function agregarAlCarrito(index){
+  const producto = productos[index];
+  const personalizacion = prompt(`¿Quieres quitarle algo a tu ${producto.nombre}? (Ej: sin cebolla, sin azúcar...)\nSi no deseas cambiar nada, deja en blanco.`);
+
+  const existe = carrito.find(item => item.nombre === producto.nombre && item.personalizacion === (personalizacion || "Sin cambios"));
+
+  if(existe){
+    existe.cantidad += 1;
+  } else {
+    carrito.push({...producto, cantidad:1, personalizacion: personalizacion || "Sin cambios"});
+  }
+
+  actualizarCarrito();
+}
+
+function actualizarCarrito(){
+  carritoItems.innerHTML="";
+  let total=0;
+  carrito.forEach(item=>{
+    total+=item.precio*item.cantidad;
+    const index = productos.findIndex(p=>p.nombre===item.nombre);
+    carritoItems.innerHTML+=`
+      <div class="d-flex justify-content-between mb-2" style="flex-direction:column; background:#222; padding:10px; border-radius:8px;">
+        <div class="d-flex justify-content-between w-100">
+          <span><b>${item.nombre}</b> x${item.cantidad} ❤️${likes[index]}</span>
+          <span>Q${item.precio*item.cantidad}</span>
+        </div>
+        <small style="color:#aaa;">🔧 ${item.personalizacion}</small>
+      </div>`;
+  });
+  cartTotal.textContent=total;
+  cartCount.textContent=carrito.reduce((sum,item)=>sum+item.cantidad,0);
+}
+
+function toggleLike(index){
+  const heart=document.getElementById(`like-${index}`);
+  const count=document.getElementById(`like-count-${index}`);
+  if(heart.classList.contains("bi-heart")){
+    heart.classList.remove("bi-heart"); heart.classList.add("bi-heart-fill"); heart.style.color="#ff4d6d";
+    likes[index]+=1; totalLikes+=1;
+  } else {
+    heart.classList.remove("bi-heart-fill"); heart.classList.add("bi-heart"); heart.style.color="#fff";
+    likes[index]-=1; totalLikes-=1;
+  }
+  count.textContent = likes[index];
+  heartTotal.textContent = totalLikes;
+  actualizarCarrito();
+}
+
+function abrirResena(index){
+  const texto=prompt("Escribe tu reseña sobre este producto:");
+  if(texto && texto.trim()!==""){ resenas[index].push(texto); mostrarResenas(index); }
+}
+
+function mostrarResenas(index){
+  const container=document.getElementById(`resenas-${index}`);
+  container.innerHTML="";
+  resenas[index].forEach(r=>{
+    const p=document.createElement("p");
+    p.style.fontSize="0.9rem"; p.style.color="#ccc";
+    p.textContent="⭐ "+r;
+    container.appendChild(p);
+  });
+}
+
+// Selección de pago
+document.getElementById("metodo-pago").addEventListener("change", (e)=>{
+  const detalle=document.getElementById("pago-detalle");
+  detalle.innerHTML="";
+  if(e.target.value==="Tarjeta"){
+    detalle.innerHTML=`
+      <div class="mb-2">
+        <label class="form-label">Número de tarjeta</label>
+        <input type="text" class="form-control" placeholder="**** **** **** 1234">
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Fecha de expiración</label>
+        <input type="month" class="form-control">
+      </div>
+      <div class="mb-2">
+        <label class="form-label">CVV</label>
+        <input type="password" class="form-control" placeholder="***">
+      </div>
+    `;
+  } else if(e.target.value==="PayPal"){
+    detalle.innerHTML=`<p>Serás redirigido a PayPal para completar tu pago.</p>`;
+  } else if(e.target.value==="Efectivo"){
+    detalle.innerHTML=`<p>Pagas directamente al recibir tu pedido 💵.</p>`;
+  }
+});
+
+function confirmarPago(){
+  const metodo=document.getElementById("metodo-pago").value;
+  if(!metodo){ alert("Por favor selecciona un método de pago."); return; }
+
+  // Confeti 🎉
+  confetti({
+    particleCount: 200,
+    spread: 100,
+    origin: { y: 0.6 }
+  });
+
+  // Mensaje estilizado
+  const mensaje = document.createElement("div");
+  mensaje.innerHTML = `
+    <div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+                background:#1a1a1a;padding:30px 50px;border-radius:15px;
+                color:#6fdd3b;font-size:1.5rem;font-weight:bold;
+                text-align:center;box-shadow:0px 4px 20px rgba(0,0,0,0.6);z-index:2000;">
+      🎊 ¡Muchas gracias por tu compra! <br>
+      ☕ Regresa pronto 💚
+    </div>
+  `;
+  document.body.appendChild(mensaje);
+
+  setTimeout(()=>mensaje.remove(),3000);
+
+  carrito.length=0; 
+  actualizarCarrito();
+  const pagoModal = bootstrap.Modal.getInstance(document.getElementById("pagoModal"));
+  pagoModal.hide();
+}
+</script>
+
+</body>
+</html>

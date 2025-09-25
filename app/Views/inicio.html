@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Espresso</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+    <style>
+        :root {
+            --dark-bg: #101010;
+            --main-text-color: #f0f0f0;
+            --secondary-text-color: #888;
+            --primary-green: #008000;
+            --light-green: #00c853;
+            --border-color: #333;
+            --card-bg: #1a1a1a;
+        }
+ 
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--main-text-color);
+            line-height: 1.6;
+            overflow-x: hidden; /* **CORRECCIÓN:** Esto elimina la barra de desplazamiento horizontal */
+        }
+ 
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+ 
+        header {
+            position: relative;
+            background-image: url('../../../../Imagenes/croissant-cafe.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 50px;
+        }
+ 
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+       
+        .top-nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+       
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+ 
+        .logo i {
+            color: var(--light-green);
+            margin-right: 8px;
+        }
+ 
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+ 
+        .main-nav li {
+            margin-left: 20px;
+        }
+ 
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+ 
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+ 
+        .user-actions a {
+            color: white;
+            font-size: 1.2rem;
+        }
+ 
+        .hero-content {
+            position: relative;
+            text-align: center;
+            z-index: 5;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 50px;
+        }
+ 
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+        }
+ 
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-top: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+ 
+        .hero-info {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 10px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 8px;
+            z-index: 5;
+        }
+        .hero-info p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+ 
+        .day-menu-container {
+            position: relative;
+            z-index: 5;
+            width: 90%;
+            max-width: 800px;
+            margin: auto;
+            background-color: rgba(16, 16, 16, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+ 
+        .day-menu-content {
+            flex: 2;
+        }
+ 
+        .day-menu-content h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--light-green);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+       
+        .day-menu-content h3 {
+            font-size: 1.1rem;
+            color: var(--light-green);
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+       
+        .day-menu-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .day-menu-content li {
+            font-size: 0.9em;
+            color: var(--secondary-text-color);
+        }
+ 
+        .day-menu-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+ 
+        .day-menu-image img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 8px;
+        }
+ 
+.order-button-container {
+  text-align: center;
+  margin: 30px auto 0 auto;
+  display: flex;
+  justify-content: center;
+}        .order-button {
+            padding: 10px 20px;
+            background: none;
+            color: white;
+            border: 2px solid var(--light-green);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+        }
+ 
+        section {
+            padding: 80px 0;
+            background-color: var(--dark-bg);
+        }
+ 
+        .services-container {
+            position: relative;
+            z-index: 10;
+            margin-top: 40px; /* antes: -60px | bajamos los íconos */
+        }
+ 
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 20px 0;
+            text-align: center;
+            background-color: transparent;
+        }
+        .service-item i {
+            font-size: 2.5rem;
+            color: var(--light-green);
+            margin-bottom: 10px;
+        }
+        .service-item p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+ 
+        .carousel {
+            background-image: url('../../../../Imagenes/Table.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+       
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background-color: var(--light-green);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+ 
+        .carousel-arrow {
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+       
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+       
+        .carousel-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+       
+        .carousel-indicator.active {
+            background-color: white;
+        }
+ 
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+       
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+ 
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            object-position: center;
+        }
+ 
+        .product-info {
+            padding: 20px;
+        }
+ 
+        .product-info h3 {
+            margin: 0 0 5px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+       
+        .product-info p {
+            margin: 0 0 15px;
+            font-size: 0.9rem;
+            color: var(--secondary-text-color);
+        }
+ 
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+ 
+        .product-price span {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--light-green);
+        }
+ 
+        .add-to-cart {
+            background-color: var(--light-green);
+            color: var(--dark-bg);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+       
+        .calendar-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+       
+        .calendar-widget {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+        }
+       
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+       
+        .calendar-header .nav-arrow {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-text-color);
+        }
+       
+        .calendar-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+       
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 5px;
+        }
+       
+        .calendar-days div {
+            padding: 10px 0;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+       
+        .calendar-days .day-label {
+            color: var(--secondary-text-color);
+        }
+ 
+        .calendar-days .has-event {
+            background-color: var(--light-green);
+            color: var(--dark-bg);
+            border-radius: 50%;
+        }
+ 
+        .events-list {
+            flex: 2;
+        }
+       
+        .event-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+ 
+        .event-card .time {
+            font-size: 1.2rem;
+            color: var(--light-green);
+            font-weight: 600;
+        }
+       
+        .event-card .title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+       
+        .event-card .description {
+            font-size: 0.9rem;
+            color: var(--secondary-text-color);
+        }
+       
+        .event-card .details {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+            color: var(--secondary-text-color);
+            margin-top: 10px;
+        }
+       
+        .all-events-link {
+            display: block;
+            text-align: right;
+            color: var(--light-green);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+       
+        .contact-content {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+ 
+        .contact-info {
+            flex: 1;
+        }
+ 
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary-text-color);
+        }
+       
+        .contact-info p i {
+            color: var(--light-green);
+        }
+ 
+        .contact-form {
+            flex: 2;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr 1fr;
+        }
+       
+        .contact-form .full-width {
+            grid-column: 1 / -1;
+        }
+ 
+        .contact-form input,
+        .contact-form textarea {
+            background-color: var(--dark-bg);
+            border: 1px solid var(--light-green);
+            border-radius: 5px;
+            padding: 15px;
+            color: white;
+            font-size: 1em;
+        }
+       
+        .contact-form textarea {
+            resize: none;
+        }
+ 
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--secondary-text-color);
+        }
+ 
+        .submit-button-container {
+            grid-column: 2 / 3;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .submit-button {
+            background: none;
+            border: 1px solid var(--light-green);
+            color: var(--light-green);
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+       
+        /* Estilos para la nueva sección de comentarios */
+        .comments-section {
+            background-color: #0d0d0d;
+            padding: 80px 0;
+        }
+       
+        .comments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+       
+        .comment-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+ 
+        .comment-card h4 {
+            margin: 0 0 10px;
+            color: var(--light-green);
+        }
+ 
+        .comment-card p {
+            margin: 0;
+            color: var(--secondary-text-color);
+            font-style: italic;
+        }
+       
+        .comment-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+ 
+        .comment-form-container form {
+            display: grid;
+            gap: 20px;
+        }
+        .comment-form-container input,
+        .comment-form-container textarea {
+            background-color: var(--dark-bg);
+            border: 1px solid var(--light-green);
+            border-radius: 5px;
+            padding: 15px;
+            color: white;
+            font-size: 1em;
+            width: 100%;
+            box-sizing: border-box;
+        }
+       
+        .comment-form-container textarea {
+            resize: vertical;
+        }
+       
+        .comment-form-container input::placeholder,
+        .comment-form-container textarea::placeholder {
+            color: var(--secondary-text-color);
+        }
+       
+        .comment-submit-button {
+            background-color: var(--light-green);
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            justify-self: end;
+        }
+ 
+        footer {
+            background-color: #0d0d0d;
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+        }
+       
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+       
+        .footer-logo i {
+            color: var(--light-green);
+            margin-right: 8px;
+        }
+       
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+       
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+        }
+       
+        .footer-bottom {
+            margin-top: 30px;
+            color: var(--secondary-text-color);
+            font-size: 0.9em;
+        }
+       
+        /* **NUEVA SECCIÓN:** Media Query para hacer el diseño adaptable en móviles */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-wrap: nowrap; /* Evita que los elementos se muevan a una nueva línea */
+                padding: 15px;
+            }
+ 
+            .main-nav {
+                display: none; /* Oculta la barra de navegación principal por defecto */
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(16, 16, 16, 0.95);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 999;
+            }
+ 
+            .main-nav.active {
+                display: flex;
+            }
+ 
+            .main-nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+ 
+            .user-actions {
+                margin-left: auto; /* Empuja los íconos de usuario a la derecha */
+                gap: 10px; /* Reduce el espacio entre los íconos */
+            }
+ 
+            .mobile-menu-icon {
+                display: block; /* Muestra el ícono de menú de hamburguesa */
+                color: white;
+                font-size: 1.5rem;
+                margin-left: 15px; /* Espacio entre los íconos y el menú */
+            }
+ 
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+ 
+            .day-menu-container {
+                flex-direction: column;
+                align-items: center;
+            }
+           
+            .day-menu-image {
+                margin-top: 20px;
+            }
+        }
+ 
+    </style>
+</head>
+<body>
+ 
+<header>
+    <div class="top-nav">
+        <div class="logo">
+            <i class="fa-solid fa-mug-hot"></i>
+            CAFÉ ESPRESSO
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#inicio">INICIO</a></li>
+                <li><a href="#menu">MENÚ</a></li>
+                <li><a href="#especialidades">ESPECIALIDADES</a></li>
+                <li><a href="#bocadillos">BOCADILLOS</a></li>
+                <li><a href="#postres">POSTRES</a></li>
+                <li><a href="#bebidas">BEBIDAS</a></li>
+                <li><a href="#contacto">CONTACTO</a></li>
+                <li><a href="#comentarios">COMENTARIOS</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <a href="#"><i class="fa-solid fa-user"></i></a>
+            <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="#"><i class="fa-solid fa-heart"></i></a>
+        </div>
+        <a href="#" class="mobile-menu-icon"><i class="fa-solid fa-bars"></i></a>
+    </div>
+    <div class="hero-content">
+        <h1>Disfruta tu café y postres en menos<br>de 30 minuto</h1>
+    </div>
+ 
+    <div class="day-menu-container">
+        <div class="day-menu-content">
+            <h2>MENÚ DEL DÍA</h2>
+            <p>Disponible hasta las 10:00</p>
+            <h3>Para acompañar el café:</h3>
+            <ul>
+                <li>Croissant (mantequilla, chocolate y jamón y queso), Galletas Red Velvet</li>
+                <li>Pan dulce de la casa, Muffins (vainilla, chocolate, arándano)</li>
+            </ul>
+            <h3>Opciones Saladas:</h3>
+            <ul>
+                <li>Sándwich mixto (jamón y queso), Bagel con queso crema</li>
+                <li>Tostadas con aguacate, Wrap ligero de pollo</li>
+            </ul>
+            <h3>Postres caseros:</h3>
+            <ul>
+                <li>Brownie de chocolate, Cheesecake del día, Pie de manzana</li>
+                <li>Cupcakes variados</li>
+            </ul>
+            <h3>Bebidas calientes:</h3>
+            <ul>
+                <li>Café americano, Latte / Capuchino / Moca, Chocolate caliente</li>
+                <li>Té de sabores</li>
+            </ul>
+            <h3>Bebidas frías:</h3>
+            <ul>
+                <li>Frappés de café o vainilla, Té helado de limón o durazno</li>
+                <li>Smoothies de frutas, Agua pura</li>
+            </ul>
+            <div class="order-button-container">
+                <button class="order-button">HAZ TU PEDIDO</button>
+            </div>
+        </div>
+        <div class="day-menu-image">
+            <img src="../../../../Imagenes/Taza.jpg" alt="Café y croissant">
+        </div>
+    </div>
+</header>
+<div class="container services-container">
+    <div class="services">
+        <div class="service-item">
+            <i class="fa-solid fa-cake-candles"></i>
+            <p>Pedidos especiales</p>
+        </div>
+        <div class="service-item">
+            <i class="fa-solid fa-house"></i>
+            <p>Envíos a tu hogar</p>
+        </div>
+        <div class="service-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <p>Envíos a tu trabajo</p>
+        </div>
+    </div>
+</div>
+ 
+<div class="carousel-section">
+    <div class="carousel">
+        <div class="carousel-indicators">
+            <div class="carousel-indicator active"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+        </div>
+    </div>
+</div>
+ 
+<section id="postres">
+    <div class="container">
+        <h2>Postres populares</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="../../../../Imagenes/Xamppurrada.jpg" alt="Croissant de mantequilla">
+                <div class="product-info">
+                    <h3>Croissant de mantequilla</h3>
+                    <p>Hojaldre recién horneado, crujiente por fuera y suave por dentro.</p>
+                    <div class="product-price">
+                        <span>Q15</span>
+                        <button class="add-to-cart">AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="../../../../Imagenes/Muffin.jpg" alt="Muffin de arándano">
+                <div class="product-info">
+                    <h3>Muffin de arándano</h3>
+                    <p>Esponjoso y casero, con arándanos y un toque dulce perfecto para la merienda.</p>
+                    <div class="product-price">
+                        <span>Q18</span>
+                        <button class="add-to-cart">AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="../../../../Imagenes/Sandwich.jpg" alt="Sándwich mixto (jamón y queso)">
+                <div class="product-info">
+                    <h3>Sándwich mixto (jamón y queso)</h3>
+                    <p>Clásico sándwich caliente con jamón y queso fundido en pan dorado.</p>
+                    <div class="product-price">
+                        <span>Q28</span>
+                        <button class="add-to-cart">AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="../../../../Imagenes/Bagle.jpg" alt="Bagel con queso crema">
+                <div class="product-info">
+                    <h3>Bagel con queso crema</h3>
+                    <p>Bagel recién horneado relleno con queso crema suave y cremoso.</p>
+                    <div class="product-price">
+                        <span>Q25</span>
+                        <button class="add-to-cart">AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="../../../../Imagenes/Pastelito.jpg" alt="Cheesecake del día">
+                <div class="product-info">
+                    <h3>Cheesecake del día</h3>
+                    <p>Rebanada de cheesecake casero con base de galleta y topping de fruta.</p>
+                    <div class="product-price">
+                        <span>Q32</span>
+                        <button class="add-to-cart">AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="../../../../Imagenes/Malteada.jpg" alt="Frappé de café">
+                <div class="product-info">
+                    <h3>Frappé de café</h3>
+                    <p>Bebida helada de café, cremosa y refrescante con ligero toque dulce.</p>
+                    <div class="product-price">
+                        <span>Q30</span>
+                        <button class="add-to-cart">AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<section id="eventos">
+    <div class="container">
+        <h2>Calendario de eventos</h2>
+        <div class="calendar-container">
+            <div class="calendar-widget">
+                <div class="calendar-header">
+                    <span class="nav-arrow" id="prev-month"><i class="fa-solid fa-angle-left"></i></span>
+                    <h3 id="current-month"></h3>
+                    <span class="nav-arrow" id="next-month"><i class="fa-solid fa-angle-right"></i></span>
+                </div>
+                <div class="calendar-days" id="calendar-days-grid">
+                    <div class="day-label">Lu</div>
+                    <div class="day-label">Ma</div>
+                    <div class="day-label">Mi</div>
+                    <div class="day-label">Ju</div>
+                    <div class="day-label">Vi</div>
+                    <div class="day-label">Sá</div>
+                    <div class="day-label">Do</div>
+                </div>
+            </div>
+            <div class="events-list">
+                <div class="event-card">
+                    <div class="time">10:00</div>
+                    <h4 class="title">Hora del café para niños</h4>
+                    <p class="description">Taller infantil de café y chocolate: diversión para los niños</p>
+                    <div class="details">
+                        <p><i class="fa-solid fa-eye"></i> 6</p>
+                        <p><i class="fa-solid fa-comment"></i> 4</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="time">19:00</div>
+                    <h4 class="title">Tardes de jazz:</h4>
+                    <p class="description">acompaña tu bebida con ritmo y sabor</p>
+                    <div class="details">
+                        <p><i class="fa-solid fa-eye"></i> 6</p>
+                        <p><i class="fa-solid fa-comment"></i> 5</p>
+                    </div>
+                </div>
+                <a href="#" class="all-events-link">Todos los próximos eventos<i class="fa-solid fa-angle-right"></i><i class="fa-solid fa-angle-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<section id="comentarios" class="comments-section">
+    <div class="container">
+        <h2>Comentarios de clientes</h2>
+        <div class="comments-grid">
+            <div class="comment-card">
+                <h4>Ana G.</h4>
+                <p>"¡El mejor café de la ciudad! El ambiente es muy acogedor y el personal es súper amable. Me encanta venir a trabajar aquí."</p>
+            </div>
+            <div class="comment-card">
+                <h4>Carlos P.</h4>
+                <p>"Sus postres son increíbles, especialmente el cheesecake. ¡Vale la pena cada caloría!"</p>
+            </div>
+            <div class="comment-card">
+                <h4>Laura F.</h4>
+                <p>"Hice un pedido a domicilio y llegó rapidísimo. El croissant de chocolate estaba delicioso. 100% recomendado."</p>
+            </div>
+        </div>
+       
+        <div class="comment-form-container">
+            <h3>Deja tu comentario</h3>
+            <form action="#" method="post">
+                <input type="text" name="nombre" placeholder="Tu nombre" required>
+                <textarea name="comentario" rows="5" placeholder="Tu comentario..." required></textarea>
+                <button type="submit" class="comment-submit-button">ENVIAR</button>
+            </form>
+        </div>
+    </div>
+</section>
+ 
+<section id="pago">
+  <h2>Forma de pago</h2>
+  <form style="background-color: #1a1a1a; padding: 30px; border-radius: 10px;">
+    <label for="nombre" style="display:block; margin-bottom:8px;">Nombre en la tarjeta</label>
+    <input type="text" id="nombre" name="nombre" placeholder="Ej. Fernando López" required>
+ 
+    <label for="numero" style="display:block; margin-top:15px; margin-bottom:8px;">Número de tarjeta</label>
+    <input type="text" id="numero" name="numero" placeholder="•••• •••• •••• ••••" required>
+ 
+    <label for="expiracion" style="display:block; margin-top:15px; margin-bottom:8px;">Fecha de expiración</label>
+    <input type="text" id="expiracion" name="expiracion" placeholder="MM/AA" required>
+ 
+    <label for="cvv" style="display:block; margin-top:15px; margin-bottom:8px;">CVV</label>
+    <input type="text" id="cvv" name="cvv" placeholder="•••" required>
+ 
+    <button type="submit" style="margin-top:20px; background-color: #00c853; color: #000; font-weight: bold; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">
+      PAGAR
+    </button>
+  </form>
+</section>
+ 
+<section id="contacto">
+    <div class="container">
+        <h2>Contactos</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <p><i class="fa-solid fa-envelope"></i> Cafe@gmail.com</p>
+                <p><i class="fa-brands fa-instagram"></i> @cafeespres</p>
+                <p><i class="fa-solid fa-phone"></i> +(502) 000-000</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Su nombre" required>
+                <input type="tel" placeholder="Número de teléfono" required>
+                <textarea class="full-width" rows="4" placeholder="Mensaje" required></textarea>
+                <div class="submit-button-container">
+                    <button class="submit-button" type="submit">ORDENAR</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+ 
+<footer>
+    <div class="container">
+        <div class="footer-logo">
+            <i class="fa-solid fa-mug-hot"></i>
+            CAFÉ ESPRESSO
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Café Espresso</p>
+        </div>
+    </div>
+</footer>
+ 
+<script>
+    const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+ 
+    const calendarHeader = document.getElementById('current-month');
+    const calendarDaysGrid = document.getElementById('calendar-days-grid');
+    const prevButton = document.getElementById('prev-month');
+    const nextButton = document.getElementById('next-month');
+ 
+    function renderCalendar() {
+        calendarDaysGrid.innerHTML = `
+            <div class="day-label">Lu</div>
+            <div class="day-label">Ma</div>
+            <div class="day-label">Mi</div>
+            <div class="day-label">Ju</div>
+            <div class="day-label">Vi</div>
+            <div class="day-label">Sá</div>
+            <div class="day-label">Do</div>
+        `;
+       
+        calendarHeader.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+ 
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+ 
+        const startOfWeek = (firstDay === 0) ? 6 : firstDay - 1;
+ 
+        for (let i = 0; i < startOfWeek; i++) {
+            const emptyDiv = document.createElement('div');
+            calendarDaysGrid.appendChild(emptyDiv);
+        }
+ 
+        for (let i = 1; i <= daysInMonth; i++) {
+            const dayDiv = document.createElement('div');
+            dayDiv.textContent = i;
+            // Se puede agregar una clase para eventos si es necesario
+            // if (i === 6 || i === 14 || i === 26) {
+            //     dayDiv.classList.add('has-event');
+            // }
+            calendarDaysGrid.appendChild(dayDiv);
+        }
+    }
+ 
+    prevButton.addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        renderCalendar();
+    });
+ 
+    nextButton.addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar();
+    });
+ 
+    renderCalendar();
+ 
+    // **NUEVO SCRIPT:** Funcionalidad para el menú de hamburguesa en móviles
+    const mobileMenuIcon = document.querySelector('.mobile-menu-icon');
+    const mainNav = document.querySelector('.main-nav');
+   
+    mobileMenuIcon.addEventListener('click', (e) => {
+        e.preventDefault();
+        mainNav.classList.toggle('active');
+    });
+</script>
+ 
+</body>
+</html>
+ 
+ 

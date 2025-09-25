@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Espresso</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('76a96f8b4491d440fa6927ff1fa863f9.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .login-box {
+      width: 380px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      padding: 30px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #4b2e2e;
+    }
+
+    p {
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .form-control {
+      border-radius: 8px;
+    }
+
+    .btn-login {
+      background: #7b3e19;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      background: #5a2c13;
+    }
+
+    small {
+      display: block;
+      margin: 15px 0 10px;
+      color: #333;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .social-buttons button {
+      flex: 1;
+      margin: 0 5px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    .social-buttons button:hover {
+      background: #f3f3f3;
+    }
+
+    .social-buttons img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #333;
+      background: #f8f8f8;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px dashed #aaa;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Café Espresso</h2>
+    <p>Elige una opción</p>
+
+    <form id="loginForm">
+      <input type="text" id="usuario" class="form-control mb-3" placeholder="usuario">
+      <input type="password" id="contrasena" class="form-control mb-3" placeholder="contraseña">
+      <button type="submit" class="btn btn-login w-100 mb-3">Ingresar</button>
+    </form>
+
+    <small>o continuar con</small>
+
+    <!-- Botones sociales en fila -->
+    <div class="social-buttons">
+      <button><img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google"></button>
+      <button><img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Meta"></button>
+      <button><img src="https://cdn-icons-png.flaticon.com/512/0/747.png" alt="Apple"></button>
+    </div>
+
+    <!-- Pista para guiar al usuario -->
+    <div class="hint">
+      <strong>Usuario:</strong> admin &nbsp; | &nbsp; <strong>Contraseña:</strong> 1234
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const usuario = document.getElementById("usuario").value;
+      const contrasena = document.getElementById("contrasena").value;
+
+      if (usuario === "admin" && contrasena === "1234") {
+        // Redirige a otra página
+        window.location.href = "menu.html"; 
+      } else {
+        alert("Usuario o contraseña incorrectos. Intenta de nuevo.");
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
